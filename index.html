@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brain H4x Manifestation Lab | CK42X</title>
+  <meta name="description" content="A local-first imaginative rehearsal and state-training tool for assumption, sleep-onset practice, inertia check-ins, crossings, and recognition notes.">
+  <meta property="og:title" content="Brain H4x Manifestation Lab | CK42X">
+  <meta property="og:description" content="Local-first manifestation/state-training worksheet with export, import, and reset controls. No account. No backend.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --m-bg: #1a1810;
+      --m-bg-2: #2a2310;
+      --m-border: #3a2e10;
+      --m-border-2: #5a4a20;
+      --m-gold: #f5c542;
+      --m-cream: #e8d8a0;
+      --m-amber: #b8a880;
+      --m-meta: #8a7a50;
+      --m-faint: #6a5a40;
+      --m-warn: #f56542;
+      --m-good: #8ad672;
+    }
+
+    body { background: #0f0d08; }
+
+    .m-toolbar {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--m-border);
+      background: var(--m-bg);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .m-toolbar h1 {
+      margin: 0 8px 0 0;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--m-gold);
+    }
+    .m-tab {
+      background: transparent;
+      color: var(--m-amber);
+      border: 1px solid var(--m-border);
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .m-tab:hover { background: var(--m-bg-2); color: var(--m-cream); }
+    .m-tab.active {
+      background: var(--m-border);
+      color: var(--m-gold);
+      border-color: var(--m-border-2);
+    }
+    .m-stamp {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--m-meta);
+    }
+
+    .m-content { padding: 16px; }
+
+    .m-card {
+      background: var(--m-bg);
+      border: 1px solid var(--m-border);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .m-card h2 {
+      margin: 0 0 6px 0;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--m-gold);
+    }
+    .m-card .m-sub {
+      font-size: 12px;
+      color: var(--m-meta);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .m-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+    label.m-label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--m-meta);
+      margin: 12px 0 6px 0;
+    }
+    input.m-input, textarea.m-input, select.m-input {
+      width: 100%;
+      background: #100e08;
+      color: var(--m-cream);
+      border: 1px solid var(--m-border);
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 13px;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    textarea.m-input { min-height: 72px; line-height: 1.45; }
+    input.m-input:focus, textarea.m-input:focus, select.m-input:focus {
+      outline: none;
+      border-color: var(--m-gold);
+    }
+
+    .m-btn {
+      background: var(--m-border);
+      color: var(--m-gold);
+      border: 1px solid var(--m-border-2);
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: inherit;
+      letter-spacing: 0.5px;
+    }
+    .m-btn:hover { background: var(--m-border-2); color: var(--m-cream); }
+    .m-btn.primary {
+      background: var(--m-gold);
+      color: #0f0d08;
+      border-color: var(--m-gold);
+      font-weight: 600;
+    }
+    .m-btn.primary:hover { background: #ffd862; color: #0f0d08; }
+    .m-btn.danger { color: var(--m-warn); border-color: #3a1810; }
+    .m-btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+
+    /* === Practice Session === */
+    .m-session {
+      text-align: center;
+      padding: 32px 20px;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .m-session-phase {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--m-meta);
+      margin-bottom: 8px;
+    }
+    .m-session-timer {
+      font-family: 'Courier New', monospace;
+      font-size: 56px;
+      color: var(--m-gold);
+      margin: 8px 0;
+    }
+    .m-session-prompt {
+      max-width: 560px;
+      color: var(--m-cream);
+      font-size: 17px;
+      line-height: 1.55;
+      margin: 12px auto 24px auto;
+      min-height: 80px;
+    }
+    .m-session-progress {
+      width: 100%;
+      max-width: 560px;
+      height: 4px;
+      background: var(--m-bg-2);
+      border-radius: 2px;
+      overflow: hidden;
+      margin: 8px auto 16px auto;
+    }
+    .m-session-progress-fill {
+      height: 100%;
+      background: var(--m-gold);
+      width: 0%;
+      transition: width 0.5s linear;
+    }
+
+    /* === SATS (sleep onset) === */
+    .m-sats {
+      background: #0a0905;
+      min-height: 520px;
+      padding: 60px 24px;
+      text-align: center;
+      border-radius: 8px;
+    }
+    .m-sats .m-session-timer { font-size: 36px; color: #b89832; opacity: 0.65; }
+    .m-sats .m-session-prompt { color: #b89832; opacity: 0.75; font-size: 19px; }
+    .m-sats .m-session-phase { color: #6a5a30; }
+
+    /* === Lists === */
+    .m-list-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--m-bg-2);
+    }
+    .m-list-item:last-child { border-bottom: none; }
+    .m-list-item .m-li-meta {
+      font-size: 11px;
+      color: var(--m-meta);
+      margin-bottom: 4px;
+    }
+    .m-list-item .m-li-title {
+      color: var(--m-cream);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .m-list-item .m-li-body {
+      font-size: 13px;
+      color: var(--m-amber);
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .m-list-item .m-li-tag {
+      display: inline-block;
+      background: var(--m-bg-2);
+      color: var(--m-gold);
+      padding: 1px 8px;
+      border-radius: 10px;
+      font-size: 10px;
+      margin-right: 6px;
+      letter-spacing: 0.5px;
+    }
+    .m-empty { color: var(--m-faint); font-style: italic; font-size: 13px; padding: 12px 0; }
+
+    /* === Inertia history sparkline === */
+    .m-spark {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 40px;
+      margin: 12px 0;
+    }
+    .m-spark-bar {
+      flex: 1;
+      background: var(--m-border-2);
+      min-height: 4px;
+      border-radius: 2px;
+    }
+    .m-spark-bar.pos { background: var(--m-good); }
+    .m-spark-bar.neg { background: var(--m-warn); }
+
+    .m-section-hide { display: none; }
+    .m-section-show { display: block; }
+
+    /* === Quote === */
+    .m-quote {
+      border-left: 3px solid var(--m-gold);
+      padding: 10px 16px;
+      margin: 16px 0;
+      font-style: italic;
+      color: var(--m-cream);
+      background: var(--m-bg);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .m-quote .m-q-attr {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 11px;
+      color: var(--m-meta);
+    }
+
+    /* === Audio panel === */
+    .m-audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: var(--m-bg-2);
+      border-radius: 4px;
+      font-size: 12px;
+      color: var(--m-amber);
+      flex-wrap: wrap;
+    }
+    .m-audio-bar label { display: flex; align-items: center; gap: 6px; }
+    .m-audio-bar input[type=range] { width: 100px; }
+
+    .m-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      background: var(--m-bg-2);
+      color: var(--m-gold);
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      margin-right: 6px;
+    }
+
+    @media (max-width: 720px) {
+      .m-session-timer { font-size: 44px; }
+      .m-session-prompt { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hamburger" onclick="toggleSidebar()">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </div>
+  <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="./assets/icon.svg" alt="CK42X">
+        <div>
+          <h1>CK42X</h1>
+          <span>Brain H4x</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Brain H4x</div>
+        <a class="nav-item active" href="./">Manifestation Lab</a>
+        <a class="nav-item" href="https://lordbuffcloud.github.io/ck42x-cognitive-control/">Cognitive Control</a>
+        <div class="nav-section">CK42X Tools</div>
+        <a class="nav-item" href="https://www.ck42x.com/tools/brain-h4x-manifestation">About this tool</a>
+        <a class="nav-item" href="https://www.ck42x.com/tools">All tools</a>
+        <a class="nav-item" href="https://lordbuffcloud.github.io/ck42x-hermetic-tarot/">Hermetic Tarot</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span> Manifestation Lab v1.0
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="m-toolbar">
+        <h1>Brain H4x · Manifestation Lab</h1>
+        <button class="m-tab active" data-tab="assumption">Assumption</button>
+        <button class="m-tab" data-tab="practice">Practice</button>
+        <button class="m-tab" data-tab="sats">Sleep-Onset</button>
+        <button class="m-tab" data-tab="inertia">Inertia</button>
+        <button class="m-tab" data-tab="bifurcation">Crossings</button>
+        <button class="m-tab" data-tab="recognition">Recognition</button>
+        <span class="m-stamp" id="m-stamp">—</span>
+      </div>
+
+      <div class="m-content">
+
+        <!-- =========== ASSUMPTION BUILDER =========== -->
+        <section id="m-tab-assumption" class="m-section-show">
+          <div class="m-card">
+            <h2>Active Assumption</h2>
+            <div class="m-sub">
+              The technique is not "I want X." It is "I am living in the timeline where X is already fact." Articulate the felt-state of already-having, in first-person, present-tense, with sensory specificity. The ego can fake words in seconds. Only the sustained <em>felt-state</em> reconfigures the trigger.
+            </div>
+
+            <div class="m-quote">
+              "As soon as man assumes the feeling of his wish fulfilled, his four-dimensional self finds ways for the attainment of this end."
+              <span class="m-q-attr">Neville Goddard, <em>Out of This World</em> (1949)</span>
+            </div>
+
+            <label class="m-label">The wish (private — just for your own clarity)</label>
+            <input class="m-input" id="a-wish" placeholder="e.g. My offer is generating $5K/mo by Oct 2026" />
+
+            <label class="m-label">"I AM" statement (collapse the distance — no 'I want')</label>
+            <input class="m-input" id="a-iam" placeholder="e.g. I am the engineer whose product earns its keep." />
+
+            <div class="m-row">
+              <div>
+                <label class="m-label">What I SEE from inside this timeline</label>
+                <textarea class="m-input" id="a-see" placeholder="The dashboard. The email. The room. The expression on a face. Be specific."></textarea>
+              </div>
+              <div>
+                <label class="m-label">What I HEAR</label>
+                <textarea class="m-input" id="a-hear" placeholder="A specific sentence someone says. A notification sound. The quiet of the moment."></textarea>
+              </div>
+            </div>
+            <div class="m-row">
+              <div>
+                <label class="m-label">What I FEEL in my body</label>
+                <textarea class="m-input" id="a-feel" placeholder="The somatic signature: where in the body, what kind of warmth/weight/ease."></textarea>
+              </div>
+              <div>
+                <label class="m-label">What I KNOW (the silent fact)</label>
+                <textarea class="m-input" id="a-know" placeholder="The thing that is no longer a question. The settled-ness."></textarea>
+              </div>
+            </div>
+
+            <label class="m-label">"Live in the end" scene — short, specific, implies the wish is already true</label>
+            <textarea class="m-input" id="a-scene" placeholder="One scene. 10-30 seconds. Something that could only happen if it were already done. Loop this at sleep onset."></textarea>
+
+            <div class="m-btn-row">
+              <button class="m-btn primary" onclick="saveAssumption()">Save assumption</button>
+              <button class="m-btn" onclick="exportAll()">Export JSON</button>
+              <button class="m-btn" onclick="document.getElementById('m-import-file').click()">Import JSON</button>
+              <button class="m-btn danger" onclick="resetAssumption()">Clear assumption</button>
+              <button class="m-btn danger" onclick="resetAllData()">Reset all local data</button>
+              <input id="m-import-file" type="file" accept="application/json,.json" style="display:none" onchange="importAll(event)" />
+            </div>
+            <div class="m-sub" style="margin-top:12px">
+              Local-first privacy: your assumption, session log, check-ins, crossings, and recognition notes stay in this browser. Export a JSON backup before changing devices or clearing site data. This tool has no account system, backend, or telemetry.
+            </div>
+          </div>
+        </section>
+
+        <!-- =========== PRACTICE SESSION =========== -->
+        <section id="m-tab-practice" class="m-section-hide">
+          <div class="m-card">
+            <h2>Sustained-State Practice</h2>
+            <div class="m-sub">
+              Four phases. The point is not to "try harder." The point is to <em>settle into</em> the felt-state of already-having and let it stabilize. The mechanism does not respond to effort. It responds to inertia. Build the inertia.
+            </div>
+
+            <div id="m-practice-config">
+              <div class="m-row">
+                <div>
+                  <label class="m-label">Settle (min)</label>
+                  <input class="m-input" id="p-settle" type="number" min="0" max="60" value="2" />
+                </div>
+                <div>
+                  <label class="m-label">Enter (min)</label>
+                  <input class="m-input" id="p-enter" type="number" min="0" max="60" value="2" />
+                </div>
+                <div>
+                  <label class="m-label">Sustain (min)</label>
+                  <input class="m-input" id="p-sustain" type="number" min="0" max="120" value="10" />
+                </div>
+                <div>
+                  <label class="m-label">Seal (min)</label>
+                  <input class="m-input" id="p-seal" type="number" min="0" max="30" value="1" />
+                </div>
+              </div>
+
+              <div class="m-audio-bar">
+                <label><input type="checkbox" id="p-drone" /> Binaural drone</label>
+                <label>Carrier <input type="range" id="p-carrier" min="80" max="320" value="200" /> <span id="p-carrier-v">200</span> Hz</label>
+                <label>Beat <input type="range" id="p-beat" min="2" max="12" value="6" /> <span id="p-beat-v">6</span> Hz (theta)</label>
+                <label>Volume <input type="range" id="p-vol" min="0" max="100" value="20" /> <span id="p-vol-v">20</span>%</label>
+              </div>
+
+              <div class="m-btn-row">
+                <button class="m-btn primary" onclick="startPractice()">Begin session</button>
+              </div>
+            </div>
+
+            <div id="m-practice-run" class="m-section-hide">
+              <div class="m-session">
+                <div class="m-session-phase" id="p-phase-label">SETTLE</div>
+                <div class="m-session-timer" id="p-timer">00:00</div>
+                <div class="m-session-prompt" id="p-prompt"></div>
+                <div class="m-session-progress"><div class="m-session-progress-fill" id="p-progress"></div></div>
+                <div class="m-btn-row">
+                  <button class="m-btn" onclick="pausePractice()" id="p-pause">Pause</button>
+                  <button class="m-btn danger" onclick="endPractice(false)">End early</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-card">
+            <h2>Recent Sessions</h2>
+            <div id="m-session-log"></div>
+          </div>
+        </section>
+
+        <!-- =========== SLEEP-ONSET / SATS =========== -->
+        <section id="m-tab-sats" class="m-section-hide">
+          <div class="m-card">
+            <h2>SATS — State Akin To Sleep</h2>
+            <div class="m-sub">
+              Neville's classic. At the edge of sleep the rational filter dims and the sustained internal state imprints with much less resistance. Lie down. Get drowsy. When you're at the threshold, run the scene from your Assumption. Loop it gently. Drift off inside it. <strong>The session ends when you stop responding.</strong>
+            </div>
+
+            <div class="m-sats">
+              <div class="m-session-phase" id="s-phase-label">READY</div>
+              <div class="m-session-timer" id="s-timer">00:00</div>
+              <div class="m-session-prompt" id="s-prompt">Settle in. When you're ready, tap Begin. The lights here are dim on purpose.</div>
+              <div class="m-btn-row" style="justify-content: center;">
+                <button class="m-btn primary" id="s-begin" onclick="startSats()">Begin</button>
+                <button class="m-btn" id="s-skip" onclick="satsNextPhase()" style="display:none">I'm there</button>
+                <button class="m-btn danger" id="s-end" onclick="endSats()" style="display:none">End</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========== INERTIA CHECK-IN =========== -->
+        <section id="m-tab-inertia" class="m-section-hide">
+          <div class="m-card">
+            <h2>Inertia Check-In</h2>
+            <div class="m-sub">
+              What internal state are you actually sustaining right now? Not what you want to be feeling. What is the dominant background hum of your nervous system <em>at this moment</em>? Whatever this is, by inertia, is selecting the next branch.
+            </div>
+
+            <label class="m-label">Right now, the dominant feeling/state</label>
+            <input class="m-input" id="i-state" placeholder="One word or phrase: tense, settled, anxious, abundant, depleted, magnetic..." />
+
+            <label class="m-label">Quick valence</label>
+            <select class="m-input" id="i-valence">
+              <option value="2">+2  Strongly aligned with my Assumption</option>
+              <option value="1">+1  Aligned, soft</option>
+              <option value="0" selected>0   Neutral / drifty</option>
+              <option value="-1">-1  Pulling toward old default</option>
+              <option value="-2">-2  Anti-aligned. Lack/contraction is dominant.</option>
+            </select>
+
+            <label class="m-label">Optional notes</label>
+            <textarea class="m-input" id="i-notes" placeholder="Anything you noticed. Triggers. Body. What pulled you out."></textarea>
+
+            <div class="m-btn-row">
+              <button class="m-btn primary" onclick="logInertia()">Log check-in</button>
+            </div>
+          </div>
+
+          <div class="m-card">
+            <h2>Inertia Trend</h2>
+            <div class="m-sub">Last 30 check-ins, oldest to newest. Above the line = aligned with Assumption. Below = pulling toward old default.</div>
+            <div class="m-spark" id="m-inertia-spark"></div>
+            <div id="m-inertia-log"></div>
+          </div>
+        </section>
+
+        <!-- =========== BIFURCATIONS =========== -->
+        <section id="m-tab-bifurcation" class="m-section-hide">
+          <div class="m-card">
+            <h2>Crossings</h2>
+            <div class="m-sub">
+              The speaker calls these "scars of bifurcation" — events where the outcome shouldn't have been survivable, or where the world came back slightly off afterward. These are data, not pathology. Log them with the respect they deserve. This is where you build a record of the mechanism operating on your own life.
+            </div>
+
+            <label class="m-label">When (approx date)</label>
+            <input class="m-input" id="b-date" type="date" />
+
+            <label class="m-label">What happened (the surface story)</label>
+            <textarea class="m-input" id="b-what" placeholder="The event. The car. The collision. The fall. As factual as you can."></textarea>
+
+            <label class="m-label">What felt different after</label>
+            <textarea class="m-input" id="b-after" placeholder="Depersonalization. Slight off-tone. Family looked slightly different. A memory that doesn't track. Or: nothing — that's also data."></textarea>
+
+            <label class="m-label">Optional: what you were sustaining beforehand</label>
+            <textarea class="m-input" id="b-before" placeholder="What was the dominant inner state in the days/weeks before? Sometimes meaningful. Sometimes not."></textarea>
+
+            <div class="m-btn-row">
+              <button class="m-btn primary" onclick="logBifurcation()">Record crossing</button>
+            </div>
+          </div>
+
+          <div class="m-card">
+            <h2>Recorded Crossings</h2>
+            <div id="m-bif-log"></div>
+          </div>
+        </section>
+
+        <!-- =========== RECOGNITION =========== -->
+        <section id="m-tab-recognition" class="m-section-hide">
+          <div class="m-card">
+            <h2>Recognition Notes</h2>
+            <div class="m-sub">
+              Reality already reacts continuously to the internal configuration you sustain. The work is not to <em>force</em> evidence. The work is to <em>notice</em> it. Synchronicities. Doors opening. Conversations arriving on cue. Small things that line up. The point of logging is to build the recognition muscle, not to keep score.
+            </div>
+
+            <label class="m-label">Type</label>
+            <select class="m-input" id="r-tag">
+              <option value="synchronicity">Synchronicity</option>
+              <option value="shift">Internal shift</option>
+              <option value="opening">Opening / door</option>
+              <option value="confirmation">Confirmation / signal</option>
+              <option value="thread">Thread to follow</option>
+              <option value="other">Other</option>
+            </select>
+
+            <label class="m-label">What happened / what shifted</label>
+            <textarea class="m-input" id="r-what" placeholder="One paragraph. Specific. No need to interpret — just record."></textarea>
+
+            <div class="m-btn-row">
+              <button class="m-btn primary" onclick="logRecognition()">Log</button>
+            </div>
+          </div>
+
+          <div class="m-card">
+            <h2>Recognition Log</h2>
+            <div id="m-rec-log"></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // ============================================================
+    //  Manifestation — single-file static app, localStorage-backed.
+    //  No external deps. WebAudio for the binaural drone.
+    // ============================================================
+
+    const K = {
+      assumption: 'ck42x.brainH4x.manifestation.assumption',
+      sessions: 'ck42x.brainH4x.manifestation.sessions',
+      inertia: 'ck42x.brainH4x.manifestation.inertia',
+      bif: 'ck42x.brainH4x.manifestation.bifurcations',
+      rec: 'ck42x.brainH4x.manifestation.recognition',
+      settings: 'ck42x.brainH4x.manifestation.settings'
+    };
+
+    function lget(k, fallback) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }
+      catch(e) { return fallback; }
+    }
+    function lset(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function lpush(k, item) { const a = lget(k, []); a.unshift(item); lset(k, a); return a; }
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+    function nowISO() { return new Date().toISOString(); }
+    function fmtTime(iso) {
+      const d = new Date(iso);
+      if (isNaN(d)) return '';
+      return d.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+    function esc(s) {
+      if (s === null || s === undefined) return '';
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+    function escMulti(s) { return esc(s).replace(/\n/g, '<br>'); }
+
+    function toggleSidebar() {
+      document.querySelector('.sidebar').classList.toggle('open');
+      document.querySelector('.sidebar-overlay').classList.toggle('visible');
+    }
+
+    // ---------- Tabs ----------
+    const tabs = ['assumption','practice','sats','inertia','bifurcation','recognition'];
+    function showTab(name) {
+      tabs.forEach(t => {
+        document.getElementById('m-tab-' + t).className =
+          t === name ? 'm-section-show' : 'm-section-hide';
+      });
+      document.querySelectorAll('.m-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === name);
+      });
+      if (name === 'practice') renderSessionLog();
+      if (name === 'inertia') renderInertia();
+      if (name === 'bifurcation') renderBif();
+      if (name === 'recognition') renderRec();
+    }
+    document.querySelectorAll('.m-tab').forEach(b => {
+      b.addEventListener('click', () => showTab(b.dataset.tab));
+    });
+
+    // ---------- Assumption ----------
+    function loadAssumption() {
+      const a = lget(K.assumption, null);
+      if (!a) return;
+      ['wish','iam','see','hear','feel','know','scene'].forEach(f => {
+        const el = document.getElementById('a-' + f);
+        if (el) el.value = a[f] || '';
+      });
+    }
+    function saveAssumption() {
+      const a = {};
+      ['wish','iam','see','hear','feel','know','scene'].forEach(f => {
+        a[f] = document.getElementById('a-' + f).value.trim();
+      });
+      a.updatedAt = nowISO();
+      a.createdAt = (lget(K.assumption, {}) || {}).createdAt || nowISO();
+      lset(K.assumption, a);
+      stamp('assumption saved');
+    }
+    function resetAssumption() {
+      if (!confirm('Clear the active assumption? (Other data is untouched.)')) return;
+      ['wish','iam','see','hear','feel','know','scene'].forEach(f => {
+        document.getElementById('a-' + f).value = '';
+      });
+      localStorage.removeItem(K.assumption);
+      stamp('assumption cleared');
+    }
+
+    // ---------- Practice Session ----------
+    let practiceState = null;
+    let practiceTimer = null;
+    const PHASES = [
+      { key: 'settle',  label: 'SETTLE',  prompt: 'Slow the breath. Soften the body. Let the day fall away. You are arriving.' },
+      { key: 'enter',   label: 'ENTER',   prompt: 'Bring up the felt-state from your Assumption. The body of the one in whom this is already true. Step in.' },
+      { key: 'sustain', label: 'SUSTAIN', prompt: 'Stay inside the state. Notice the sensations. The silence underneath. The settled-ness. Not "trying" — just inhabiting.' },
+      { key: 'seal',    label: 'SEAL',    prompt: 'Affirm it once, quietly. Then let it go. The work is done. Carry the residue with you.' }
+    ];
+    function startPractice() {
+      const cfg = {
+        settle:  Math.max(0, parseInt(document.getElementById('p-settle').value)  || 0),
+        enter:   Math.max(0, parseInt(document.getElementById('p-enter').value)   || 0),
+        sustain: Math.max(0, parseInt(document.getElementById('p-sustain').value) || 0),
+        seal:    Math.max(0, parseInt(document.getElementById('p-seal').value)    || 0)
+      };
+      const total = (cfg.settle + cfg.enter + cfg.sustain + cfg.seal) * 60;
+      if (total === 0) { alert('Set at least one phase > 0 minutes.'); return; }
+      practiceState = {
+        startedAt: Date.now(),
+        durations: cfg,
+        totalSec: total,
+        phaseIdx: 0,
+        phaseStartSec: 0,
+        elapsedSec: 0,
+        paused: false
+      };
+      document.getElementById('m-practice-config').classList.add('m-section-hide');
+      document.getElementById('m-practice-run').classList.remove('m-section-hide');
+      if (document.getElementById('p-drone').checked) startDrone();
+      tickPractice();
+      practiceTimer = setInterval(() => { if (!practiceState.paused) tickPractice(); }, 500);
+    }
+    function tickPractice() {
+      if (!practiceState) return;
+      const elapsedRealSec = (Date.now() - practiceState.startedAt) / 1000;
+      practiceState.elapsedSec = elapsedRealSec;
+      let cumPrior = 0;
+      let idx = 0;
+      for (; idx < PHASES.length; idx++) {
+        const dur = practiceState.durations[PHASES[idx].key] * 60;
+        if (elapsedRealSec < cumPrior + dur) break;
+        cumPrior += dur;
+      }
+      if (idx >= PHASES.length) {
+        endPractice(true);
+        return;
+      }
+      const phase = PHASES[idx];
+      const phaseDur = practiceState.durations[phase.key] * 60;
+      const inPhaseSec = elapsedRealSec - cumPrior;
+      const remainingPhaseSec = Math.max(0, phaseDur - inPhaseSec);
+      const remainingTotalSec = Math.max(0, practiceState.totalSec - elapsedRealSec);
+      document.getElementById('p-phase-label').textContent = phase.label;
+      document.getElementById('p-prompt').textContent = phase.prompt;
+      document.getElementById('p-timer').textContent = mmss(remainingPhaseSec);
+      const pct = Math.min(100, 100 * elapsedRealSec / practiceState.totalSec);
+      document.getElementById('p-progress').style.width = pct + '%';
+    }
+    function pausePractice() {
+      if (!practiceState) return;
+      if (practiceState.paused) {
+        // resume — shift startedAt forward by paused duration
+        practiceState.startedAt += (Date.now() - practiceState.pausedAt);
+        practiceState.paused = false;
+        document.getElementById('p-pause').textContent = 'Pause';
+        if (droneNodes) droneFade(true);
+      } else {
+        practiceState.paused = true;
+        practiceState.pausedAt = Date.now();
+        document.getElementById('p-pause').textContent = 'Resume';
+        if (droneNodes) droneFade(false);
+      }
+    }
+    function endPractice(completed) {
+      if (!practiceState) return;
+      clearInterval(practiceTimer);
+      practiceTimer = null;
+      const sec = Math.round(practiceState.elapsedSec);
+      lpush(K.sessions, {
+        id: uid(),
+        ts: nowISO(),
+        durationSec: sec,
+        mode: 'practice',
+        completed: !!completed,
+        durations: practiceState.durations
+      });
+      practiceState = null;
+      stopDrone();
+      document.getElementById('m-practice-config').classList.remove('m-section-hide');
+      document.getElementById('m-practice-run').classList.add('m-section-hide');
+      stamp(completed ? 'session complete' : 'session ended');
+      renderSessionLog();
+    }
+    function renderSessionLog() {
+      const log = lget(K.sessions, []).slice(0, 12);
+      const el = document.getElementById('m-session-log');
+      if (log.length === 0) { el.innerHTML = '<div class="m-empty">No sessions logged yet.</div>'; return; }
+      el.innerHTML = log.map(s => {
+        const mins = Math.floor(s.durationSec / 60);
+        const secs = s.durationSec % 60;
+        const tag = s.mode === 'sats' ? 'sats' : 'practice';
+        return `<div class="m-list-item">
+          <div class="m-li-meta">${esc(fmtTime(s.ts))} <span class="m-li-tag">${tag}</span>${s.completed ? '<span class="m-li-tag" style="background:#0f2a14;color:#8ad672">complete</span>' : '<span class="m-li-tag" style="background:#2a1810;color:#f56542">ended early</span>'}</div>
+          <div class="m-li-body">${mins}m ${secs}s</div>
+        </div>`;
+      }).join('');
+    }
+    function mmss(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    }
+
+    // ---------- Binaural drone (WebAudio) ----------
+    let audioCtx = null;
+    let droneNodes = null;
+    function startDrone() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const carrier = parseFloat(document.getElementById('p-carrier').value);
+        const beat = parseFloat(document.getElementById('p-beat').value);
+        const vol = parseFloat(document.getElementById('p-vol').value) / 100;
+        const oscL = audioCtx.createOscillator();
+        const oscR = audioCtx.createOscillator();
+        oscL.frequency.value = carrier;
+        oscR.frequency.value = carrier + beat;
+        oscL.type = 'sine';
+        oscR.type = 'sine';
+        const gainL = audioCtx.createGain();
+        const gainR = audioCtx.createGain();
+        gainL.gain.value = 0;
+        gainR.gain.value = 0;
+        const panL = audioCtx.createStereoPanner();
+        const panR = audioCtx.createStereoPanner();
+        panL.pan.value = -1;
+        panR.pan.value = 1;
+        oscL.connect(gainL).connect(panL).connect(audioCtx.destination);
+        oscR.connect(gainR).connect(panR).connect(audioCtx.destination);
+        oscL.start(); oscR.start();
+        droneNodes = { oscL, oscR, gainL, gainR, targetVol: vol };
+        droneFade(true);
+      } catch(e) {
+        console.error('drone failed', e);
+        alert('Audio failed to start. Try clicking elsewhere on the page first (browser audio policy).');
+      }
+    }
+    function droneFade(up) {
+      if (!droneNodes || !audioCtx) return;
+      const t = audioCtx.currentTime;
+      const target = up ? droneNodes.targetVol : 0;
+      droneNodes.gainL.gain.cancelScheduledValues(t);
+      droneNodes.gainR.gain.cancelScheduledValues(t);
+      droneNodes.gainL.gain.linearRampToValueAtTime(target, t + 2);
+      droneNodes.gainR.gain.linearRampToValueAtTime(target, t + 2);
+    }
+    function stopDrone() {
+      if (!droneNodes || !audioCtx) return;
+      const t = audioCtx.currentTime;
+      droneNodes.gainL.gain.linearRampToValueAtTime(0, t + 1);
+      droneNodes.gainR.gain.linearRampToValueAtTime(0, t + 1);
+      setTimeout(() => {
+        try { droneNodes.oscL.stop(); droneNodes.oscR.stop(); } catch(e){}
+        droneNodes = null;
+      }, 1200);
+    }
+    ['p-carrier','p-beat','p-vol'].forEach(id => {
+      const slider = document.getElementById(id);
+      const display = document.getElementById(id + '-v');
+      slider.addEventListener('input', () => { display.textContent = slider.value; });
+    });
+
+    // ---------- SATS (sleep-onset) ----------
+    let satsState = null;
+    let satsTimer = null;
+    function startSats() {
+      const a = lget(K.assumption, null);
+      const scene = (a && a.scene) ? a.scene : null;
+      satsState = { phase: 0, startedAt: Date.now(), scene };
+      document.getElementById('s-begin').style.display = 'none';
+      document.getElementById('s-skip').style.display = '';
+      document.getElementById('s-end').style.display = '';
+      satsRender();
+      satsTimer = setInterval(satsRender, 1000);
+    }
+    function satsNextPhase() {
+      if (!satsState) return;
+      satsState.phase++;
+      satsState.startedAt = Date.now();
+      satsRender();
+    }
+    function satsRender() {
+      if (!satsState) return;
+      const elapsed = (Date.now() - satsState.startedAt) / 1000;
+      const phaseLabels = ['DRIFTING', 'AT THE THRESHOLD', 'IN THE SCENE', 'LETTING GO'];
+      const phasePrompts = [
+        'Let the body get heavy. The mind quiet. No goal yet — just arriving. Tap "I\'m there" when you feel the threshold.',
+        satsState.scene
+          ? 'Begin replaying your scene now. Gently. Loop it. Tap "I\'m there" when you\'re fully inside it.'
+          : 'No scene saved in Assumption yet. Just rest in the felt-state of your "I AM." Tap "I\'m there" when you\'re fully inside it.',
+        satsState.scene
+          ? satsState.scene
+          : 'Stay inside the felt-state. Loop it gently. Don\'t force. Let the world fade.',
+        'You can stop reading now. Drift. The work is done. End the session whenever you wake up — or never; that\'s fine too.'
+      ];
+      const idx = Math.min(satsState.phase, phaseLabels.length - 1);
+      document.getElementById('s-phase-label').textContent = phaseLabels[idx];
+      document.getElementById('s-prompt').textContent = phasePrompts[idx];
+      document.getElementById('s-timer').textContent = mmss(elapsed);
+    }
+    function endSats() {
+      if (!satsState) return;
+      const totalSec = Math.round((Date.now() - satsState.startedAt) / 1000);
+      clearInterval(satsTimer);
+      satsTimer = null;
+      lpush(K.sessions, {
+        id: uid(),
+        ts: nowISO(),
+        durationSec: totalSec,
+        mode: 'sats',
+        completed: true
+      });
+      satsState = null;
+      document.getElementById('s-begin').style.display = '';
+      document.getElementById('s-skip').style.display = 'none';
+      document.getElementById('s-end').style.display = 'none';
+      document.getElementById('s-phase-label').textContent = 'READY';
+      document.getElementById('s-timer').textContent = '00:00';
+      document.getElementById('s-prompt').textContent = 'Settle in. When you\'re ready, tap Begin. The lights here are dim on purpose.';
+      stamp('SATS session logged');
+    }
+
+    // ---------- Inertia ----------
+    function logInertia() {
+      const state = document.getElementById('i-state').value.trim();
+      if (!state) { alert('Name the state in one word or phrase.'); return; }
+      const valence = parseInt(document.getElementById('i-valence').value);
+      const notes = document.getElementById('i-notes').value.trim();
+      lpush(K.inertia, { id: uid(), ts: nowISO(), state, valence, notes });
+      document.getElementById('i-state').value = '';
+      document.getElementById('i-notes').value = '';
+      document.getElementById('i-valence').value = '0';
+      stamp('inertia logged');
+      renderInertia();
+    }
+    function renderInertia() {
+      const log = lget(K.inertia, []);
+      const spark = document.getElementById('m-inertia-spark');
+      const list = document.getElementById('m-inertia-log');
+      if (log.length === 0) {
+        spark.innerHTML = '';
+        list.innerHTML = '<div class="m-empty">No check-ins yet. Even one a day builds the awareness.</div>';
+        return;
+      }
+      const last30 = log.slice(0, 30).reverse();
+      spark.innerHTML = last30.map(e => {
+        const v = e.valence;
+        const h = (Math.abs(v) + 0.5) * 8; // 4 to 20px
+        const cls = v > 0 ? 'pos' : (v < 0 ? 'neg' : '');
+        return `<div class="m-spark-bar ${cls}" style="height:${h}px" title="${esc(e.state)} (${v})"></div>`;
+      }).join('');
+      list.innerHTML = log.slice(0, 20).map(e => `
+        <div class="m-list-item">
+          <div class="m-li-meta">${esc(fmtTime(e.ts))} <span class="m-li-tag">${e.valence > 0 ? '+' : ''}${e.valence}</span></div>
+          <div class="m-li-title">${esc(e.state)}</div>
+          ${e.notes ? '<div class="m-li-body">' + escMulti(e.notes) + '</div>' : ''}
+        </div>
+      `).join('');
+    }
+
+    // ---------- Bifurcations ----------
+    function logBifurcation() {
+      const date = document.getElementById('b-date').value;
+      const what = document.getElementById('b-what').value.trim();
+      const after = document.getElementById('b-after').value.trim();
+      const before = document.getElementById('b-before').value.trim();
+      if (!what) { alert('At least describe the event itself.'); return; }
+      lpush(K.bif, { id: uid(), ts: nowISO(), date, what, after, before });
+      document.getElementById('b-date').value = '';
+      document.getElementById('b-what').value = '';
+      document.getElementById('b-after').value = '';
+      document.getElementById('b-before').value = '';
+      stamp('crossing recorded');
+      renderBif();
+    }
+    function renderBif() {
+      const log = lget(K.bif, []);
+      const el = document.getElementById('m-bif-log');
+      if (log.length === 0) { el.innerHTML = '<div class="m-empty">Nothing recorded yet.</div>'; return; }
+      el.innerHTML = log.map(b => `
+        <div class="m-list-item">
+          <div class="m-li-meta">${esc(b.date || 'undated')} · recorded ${esc(fmtTime(b.ts))}</div>
+          <div class="m-li-body"><strong style="color:var(--m-cream)">What:</strong><br>${escMulti(b.what)}</div>
+          ${b.after ? '<div class="m-li-body" style="margin-top:8px"><strong style="color:var(--m-cream)">After:</strong><br>' + escMulti(b.after) + '</div>' : ''}
+          ${b.before ? '<div class="m-li-body" style="margin-top:8px"><strong style="color:var(--m-cream)">Before:</strong><br>' + escMulti(b.before) + '</div>' : ''}
+        </div>
+      `).join('');
+    }
+
+    // ---------- Recognition ----------
+    function logRecognition() {
+      const tag = document.getElementById('r-tag').value;
+      const what = document.getElementById('r-what').value.trim();
+      if (!what) { alert('Write something. Even a sentence.'); return; }
+      lpush(K.rec, { id: uid(), ts: nowISO(), tag, what });
+      document.getElementById('r-what').value = '';
+      stamp('recognition logged');
+      renderRec();
+    }
+    function renderRec() {
+      const log = lget(K.rec, []);
+      const el = document.getElementById('m-rec-log');
+      if (log.length === 0) { el.innerHTML = '<div class="m-empty">Nothing recorded yet. The signals are usually quiet.</div>'; return; }
+      el.innerHTML = log.map(r => `
+        <div class="m-list-item">
+          <div class="m-li-meta">${esc(fmtTime(r.ts))} <span class="m-li-tag">${esc(r.tag)}</span></div>
+          <div class="m-li-body">${escMulti(r.what)}</div>
+        </div>
+      `).join('');
+    }
+
+    // ---------- Local data controls ----------
+    function collectData() {
+      return {
+        schema: 'ck42x.brainH4x.manifestation.backup',
+        version: 1,
+        exportedAt: nowISO(),
+        origin: 'local-browser',
+        assumption: lget(K.assumption, null),
+        sessions: lget(K.sessions, []),
+        inertia: lget(K.inertia, []),
+        bifurcations: lget(K.bif, []),
+        recognition: lget(K.rec, [])
+      };
+    }
+    function exportAll() {
+      const dump = collectData();
+      const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'brain-h4x-manifestation-backup-' + new Date().toISOString().slice(0,10) + '.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      stamp('backup exported');
+    }
+    function importAll(event) {
+      const input = event && event.target;
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || '{}'));
+          if (!data || typeof data !== 'object') throw new Error('Backup must be a JSON object.');
+          if (data.assumption !== null && data.assumption !== undefined && typeof data.assumption !== 'object') throw new Error('Invalid assumption object.');
+          ['sessions','inertia','bifurcations','recognition'].forEach(key => {
+            if (data[key] !== undefined && !Array.isArray(data[key])) throw new Error('Invalid ' + key + ' array.');
+          });
+          localStorage.removeItem(K.assumption);
+          localStorage.removeItem(K.sessions);
+          localStorage.removeItem(K.inertia);
+          localStorage.removeItem(K.bif);
+          localStorage.removeItem(K.rec);
+          if (data.assumption) lset(K.assumption, data.assumption);
+          lset(K.sessions, Array.isArray(data.sessions) ? data.sessions : []);
+          lset(K.inertia, Array.isArray(data.inertia) ? data.inertia : []);
+          lset(K.bif, Array.isArray(data.bifurcations) ? data.bifurcations : []);
+          lset(K.rec, Array.isArray(data.recognition) ? data.recognition : []);
+          refreshAll();
+          stamp('backup imported');
+        } catch (e) {
+          alert('Import failed: ' + (e && e.message ? e.message : e));
+        } finally {
+          if (input) input.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+    function resetAllData() {
+      if (!confirm('Reset all Manifestation Lab local data in this browser? This cannot be undone unless you exported a backup.')) return;
+      Object.values(K).forEach(key => localStorage.removeItem(key));
+      refreshAll();
+      stamp('all local data reset');
+    }
+    function refreshAll() {
+      ['wish','iam','see','hear','feel','know','scene'].forEach(f => {
+        const el = document.getElementById('a-' + f);
+        if (el) el.value = '';
+      });
+      loadAssumption();
+      renderSessionLog();
+      renderInertia();
+      renderBif();
+      renderRec();
+      renderStamp();
+    }
+
+    // ---------- Stamp ----------
+    let stampTimer = null;
+    function stamp(msg) {
+      const el = document.getElementById('m-stamp');
+      el.textContent = msg;
+      el.style.color = 'var(--m-good)';
+      clearTimeout(stampTimer);
+      stampTimer = setTimeout(() => {
+        el.style.color = '';
+        renderStamp();
+      }, 2500);
+    }
+    function renderStamp() {
+      const a = lget(K.assumption, null);
+      const sessions = lget(K.sessions, []);
+      const inertia = lget(K.inertia, []);
+      const parts = [];
+      if (a && a.iam) parts.push('I AM: ' + a.iam.slice(0, 40));
+      parts.push(sessions.length + ' sessions');
+      parts.push(inertia.length + ' check-ins');
+      document.getElementById('m-stamp').textContent = parts.join(' · ');
+    }
+
+    // ---------- Boot ----------
+    loadAssumption();
+    renderStamp();
+  </script>
+</body>
+</html>

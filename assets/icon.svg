@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">CK42X Brain H4x Manifestation Lab</title>
+  <desc id="desc">Dark CK42X monogram with amber orbital field lines.</desc>
+  <rect width="128" height="128" rx="24" fill="#0b0b0c"/>
+  <circle cx="64" cy="64" r="42" fill="none" stroke="#3a2e10" stroke-width="2"/>
+  <ellipse cx="64" cy="64" rx="50" ry="18" fill="none" stroke="#f5c542" stroke-width="4" opacity="0.75"/>
+  <ellipse cx="64" cy="64" rx="18" ry="50" fill="none" stroke="#f5c542" stroke-width="4" opacity="0.75" transform="rotate(35 64 64)"/>
+  <path d="M32 69c8-24 25-36 50-36 12 0 23 3 32 9-7 4-15 7-25 8 4 6 12 10 23 12-11 9-24 13-39 13-18 0-31-4-41-6Z" fill="#f5c542" opacity="0.92"/>
+  <text x="64" y="101" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="16" fill="#e8d8a0">CK42X</text>
+</svg>
