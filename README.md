@@ -1,5 +1,7 @@
 # CK42X Brain H4x Manifestation Lab
 
+> gold on black. sting once.
+
 A static, local-first manifestation and state-training tool for imaginative rehearsal, sleep-onset practice, inertia check-ins, crossing logs, and recognition notes.
 
 The app is a single-page browser tool: no backend, no account system, no telemetry, and no live API calls.
